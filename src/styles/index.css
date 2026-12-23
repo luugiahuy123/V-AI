@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0E6481;
+    --color-primary-hover: #0B526B;
+    --color-primary-light: #E8F4F8;
+    --color-background: #F7F8FA;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #F1F5F9;
+    --color-surface-hover: #F1F5F9;
+    --color-bg-subtle: #F1F5F9;
+    --color-sidebar: #FFFFFF;
+    --color-text-primary: #172B3A;
+    --color-text-secondary: #64748B;
+    --color-text-muted: #94A3B8;
+    --color-border: #E2E8F0;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
+
+    /* Design System Motion & Layer Tokens */
+    --duration-press: 100ms;
+    --duration-hover: 150ms;
+    --duration-dropdown: 180ms;
+    --duration-modal: 220ms;
+    --duration-sidebar: 240ms;
+    --z-dropdown: 9999;
+    --z-modal: 50;
+    --z-toast: 70;
+  }
+
+  .dark {
+    --color-primary: #1A8AB0;
+    --color-primary-hover: #147496;
+    --color-primary-light: #132C38;
+    --color-background: #0B141C;
+    --color-surface: #121F2B;
+    --color-surface-muted: #1A2B3A;
+    --color-surface-hover: #1E3244;
+    --color-bg-subtle: #162533;
+    --color-sidebar: #0F1A24;
+    --color-text-primary: #F1F5F9;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+    --color-border: #1E3244;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+/* Design System Micro-Interactions */
+@keyframes vai-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vai-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vai-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes vai-drawer-in-left {
+  from {
+    opacity: 0.6;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vai-drawer-in-right {
+  from {
+    opacity: 0.6;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vai-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vai-animate-fade {
+  animation: vai-fade-in var(--duration-modal) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vai-animate-dropdown {
+  animation: vai-dropdown-in var(--duration-dropdown) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vai-animate-modal {
+  animation: vai-modal-in var(--duration-modal) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vai-animate-drawer-left {
+  animation: vai-drawer-in-left var(--duration-sidebar) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vai-animate-drawer-right {
+  animation: vai-drawer-in-right var(--duration-sidebar) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vai-animate-page {
+  animation: vai-page-in var(--duration-modal) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vai-animate-fade,
+  .vai-animate-dropdown,
+  .vai-animate-modal,
+  .vai-animate-drawer-left,
+  .vai-animate-drawer-right,
+  .vai-animate-page {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Markdown Typography in Chat */
+.vai-markdown p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+}
+.vai-markdown p:last-child {
+  margin-bottom: 0;
+}
+.vai-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+.vai-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+.vai-markdown li {
+  margin-bottom: 0.25rem;
+}
+.vai-markdown h1,
+.vai-markdown h2,
+.vai-markdown h3,
+.vai-markdown h4 {
+  font-weight: 600;
+  margin-top: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+.vai-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.vai-markdown th,
+.vai-markdown td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.vai-markdown th {
+  background-color: var(--color-primary-light);
+  font-weight: 600;
+}
+.vai-markdown blockquote {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 0.85rem;
+  color: var(--color-text-secondary);
+  margin: 0.65rem 0;
+}
+
+/* ==========================================================================
+   V-AI Login Enterprise Experience (AI Hub Vinh Gia)
+   ========================================================================== */
+:root {
+  --ease-enterprise: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-control: 0 1px 2px rgba(16, 42, 58, 0.04);
+  --shadow-control-hover: 0 2px 6px -1px rgba(16, 42, 58, 0.06);
+  --shadow-glass-node:
+    0 18px 38px -20px rgba(16, 42, 58, 0.24),
+    0 2px 6px -2px rgba(14, 100, 129, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-button-primary:
+    0 1px 1px rgba(255, 255, 255, 0.22) inset,
+    0 10px 24px -10px rgba(14, 100, 129, 0.52),
+    0 2px 6px -2px rgba(16, 42, 58, 0.22);
+  --shadow-button-primary-hover:
+    0 1px 1px rgba(255, 255, 255, 0.28) inset,
+    0 16px 32px -12px rgba(14, 100, 129, 0.62),
+    0 4px 12px -3px rgba(16, 42, 58, 0.26);
+}
+
+.tech-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(16, 42, 58, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 42, 58, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.surface-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.btn-brand-primary {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(155deg, #127392 0%, #0E6481 42%, #0D4B63 78%, #102A3A 100%);
+  background-size: 150% 150%;
+  background-position: 0% 45%;
+  box-shadow: var(--shadow-button-primary);
+  transition:
+    transform 190ms var(--ease-enterprise),
+    box-shadow 220ms var(--ease-enterprise),
+    background-position 360ms var(--ease-enterprise),
+    opacity 180ms ease;
+}
+
+.btn-brand-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.16) 49%,
+    rgba(126, 231, 245, 0.12) 56%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 680ms var(--ease-enterprise);
+  pointer-events: none;
+}
+
+.btn-brand-primary:hover:not(:disabled) {
+  background-position: 100% 55%;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.btn-brand-primary:hover:not(:disabled)::before {
+  transform: translateX(125%);
+}
+
+.btn-brand-primary:active:not(:disabled) {
+  transform: translateY(0px) scale(0.992);
+  box-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.18) inset,
+    0 6px 14px -6px rgba(14, 100, 129, 0.45);
+}
+
+.glass-capability-node {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.86) 0%, rgba(247, 251, 253, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-glass-node);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 240ms var(--ease-enterprise),
+    border-color 220ms var(--ease-enterprise),
+    box-shadow 240ms var(--ease-enterprise),
+    background 220ms var(--ease-enterprise);
+}
+
+.glass-capability-node:hover {
+  border-color: rgba(14, 100, 129, 0.24);
+  box-shadow:
+    0 22px 44px -20px rgba(14, 100, 129, 0.28),
+    0 0 0 1px rgba(34, 184, 207, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.input-enterprise {
+  box-shadow: var(--shadow-control);
+  transition:
+    border-color 180ms ease,
+    box-shadow 200ms var(--ease-enterprise),
+    background-color 180ms ease;
+}
+
+.input-enterprise:focus {
+  box-shadow:
+    0 0 0 3.5px rgba(14, 100, 129, 0.11),
+    0 1px 2px rgba(14, 100, 129, 0.08);
+}
+
+@keyframes vai-login-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vai-float-up {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes vai-float-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.vai-login-enter {
+  animation: vai-login-fade-up 550ms var(--ease-enterprise) both;
+}
+
+.vai-float-node-up {
+  animation: vai-float-up 6.5s ease-in-out infinite;
+}
+
+.vai-float-node-down {
+  animation: vai-float-down 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-brand-primary,
+  .btn-brand-primary::before,
+  .glass-capability-node,
+  .input-enterprise {
+    transition: none;
+  }
+
+  .vai-login-enter,
+  .vai-float-node-up,
+  .vai-float-node-down {
+    animation: none !important;
+  }
+}
